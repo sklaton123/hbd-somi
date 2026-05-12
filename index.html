@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>38th Birthday Special Report</title>
+    <!-- 고급 폰트 및 라이브러리 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        :root { --gold: #d4af37; --dark: #121212; --bg: #fdfbf7; --accent: #ff4d4d; }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body { font-family: 'Noto Sans KR', sans-serif; background-color: var(--dark); overflow: hidden; color: var(--dark); }
+
+        /* 카운트다운 오버레이 */
+        #overlay { position: fixed; inset: 0; background: var(--dark); color: var(--gold); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 1000; transition: 1s; }
+        #timer { font-size: 100px; font-weight: 700; font-family: 'Playfair Display'; }
+
+        /* 슬라이드 기본 설정 */
+        .swiper { width: 100vw; height: 100vh; }
+        .swiper-slide { background: var(--bg); display: flex; align-items: center; justify-content: center; padding: 30px; position: relative; }
+        .content { max-width: 600px; width: 100%; text-align: center; }
+
+        /* 공통 텍스트 스타일 */
+        .page-num { position: absolute; top: 40px; right: 40px; font-family: 'Playfair Display'; color: var(--gold); font-size: 1.2rem; }
+        .title { font-family: 'Playfair Display'; font-size: 2.8rem; color: var(--gold); margin-bottom: 20px; word-break: keep-all; }
+        .description { font-size: 1.1rem; line-height: 1.8; color: #555; }
+        .next-hint { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); font-size: 0.9rem; color: #aaa; animation: bounce 2s infinite; }
+
+        /* 페이지별 특수 레이아웃 */
+        .photo-frame { width: 100%; height: 350px; background: #eee; border: 12px solid white; box-shadow: 0 10px 30px rgba(0,0,0,0.1); margin: 25px 0; overflow: hidden; border-radius: 5px; }
+        .photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .letter-box { text-align: left; background: white; padding: 30px; border-radius: 15px; border-left: 5px solid var(--gold); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+
+        /* 룰렛 디자인 */
+        #roulette-container { position: relative; width: 280px; height: 280px; margin: 0 auto 20px; }
+        #canvas { width: 100%; height: 100%; border-radius: 50%; border: 6px solid var(--gold); }
+        #spin-btn { padding: 15px 40px; background: var(--dark); color: var(--gold); border: 2px solid var(--gold); border-radius: 50px; font-weight: bold; font-size: 1rem; cursor: pointer; }
+
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateX(-50%) translateY(0);} 40% {transform: translateX(-50%) translateY(-10px);} 60% {transform: translateX(-50%) translateY(-5px);} }
+    </style>
+</head>
+<body>
+
+    <!-- [1단계] 카운트다운 레이어 -->
+    <div id="overlay">
+        <p style="letter-spacing: 5px; margin-bottom: 10px; opacity: 0.7;">38th BIRTHDAY SPECIAL</p>
+        <div id="timer">3</div>
+    </div>
+
+    <!-- [2단계] 메인 슬라이드 (총 5페이지) -->
+    <div class="swiper">
+        <div class="swiper-wrapper">
+            
+            <!-- PAGE 1: 오프닝 -->
+            <div class="swiper-slide">
+                <span class="page-num">01 / 05</span>
+                <div class="content">
+                    <h1 class="title">당신의 38번째 생일을<br>진심으로 축하합니다</h1>
+                    <p class="description">인생에서 가장 아름다운 계절을 지나고 있는<br>당신만을 위한 성과 보고서를 시작합니다.</p>
+                    <div class="next-hint">화면을 터치하여 넘겨주세요 ▼</div>
+                </div>
+            </div>
+
+            <!-- PAGE 2: 추억 (사진) -->
+            <div class="swiper-slide">
+                <span class="page-num">02 / 05</span>
+                <div class="content">
+                    <h2 style="color: var(--gold); margin-bottom: 10px;">The Best Moments</h2>
+                    <div class="photo-frame">
+                        <!-- photo1.jpg 파일을 업로드하세요 -->
+                        <img src="photo1.jpg" alt="우리 가족 최고의 순간">
+                    </div>
+                    <p class="description">당신의 웃음은 우리 가족을 지탱하는<br>가장 강력한 지표입니다.</p>
+                </div>
+            </div>
+
+            <!-- PAGE 3: 편지 -->
+            <div class="swiper-slide">
+                <span class="page-num">03 / 05</span>
+                <div class="content">
+                    <h2 style="color: var(--gold); margin-bottom: 25px;">Message of Gratitude</h2>
+                    <div class="letter-box">
+                        <p class="description" style="font-style: italic;">"38년 전 오늘 당신이 태어나줘서, 그리고 지금 내 곁에 있어줘서 정말 고마워. 육아와 일상에 치여 힘들 때도 있겠지만, 당신은 여전히 나에게 가장 눈부신 사람이야. 우리 가족의 행복을 위해 노력해주는 당신을 위해 나도 더 좋은 남편이 될게. 사랑해!"</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 4: 룰렛 (재미/선물) -->
+            <div class="swiper-slide">
+                <span class="page-num">04 / 05</span>
+                <div class="content">
+                    <h2 style="margin-bottom: 20px; font-size: 1.5rem;">생일 맞이 전략적 혜택 추첨</h2>
+                    <div id="roulette-container">
+                        <canvas id="canvas" width="300" height="300"></canvas>
+                    </div>
+                    <button id="spin-btn">행운의 룰렛 돌리기</button>
+                    <p id="result-text" style="margin-top: 15px; font-weight: bold; color: var(--accent); height: 24px;"></p>
+                </div>
+            </div>
+
+            <!-- PAGE 5: 마무리 (약속) -->
+            <div class="swiper-slide" style="background: var(--dark); color: white;">
+                <span class="page-num">05 / 05</span>
+                <div class="content">
+                    <h1 class="title" style="font-size: 3.5rem;">Forever with You</h1>
+                    <p style="opacity: 0.7; line-height: 2;">당신의 내일이 오늘보다 더 찬란하도록<br>내가 항상 당신의 편이 되어줄게.</p>
+                    <p style="margin-top: 40px; font-size: 0.8rem; color: var(--gold);">© 2026 Husband Strategic Partner Group</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- 스크립트 파트 -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <script>
+        // 1. 카운트다운 로직
+        let count = 3;
+        const timerEl = document.getElementById('timer');
+        const countdown = setInterval(() => {
+            count--;
+            if(count > 0) timerEl.innerText = count;
+            else if(count === 0) {
+                timerEl.innerText = "OPEN";
+                clearInterval(countdown);
+                setTimeout(() => {
+                    document.getElementById('overlay').style.opacity = '0';
+                    setTimeout(() => document.getElementById('overlay').style.display = 'none', 800);
+                    initApp();
+                }, 600);
+            }
+        }, 1000);
+
+        // 2. 슬라이드 초기화 (터치 방식)
+        function initApp() {
+            const swiper = new Swiper('.swiper', {
+                effect: 'fade',
+                touchRatio: 1,
+                followFinger: true,
+                on: { slideChange: () => fireEffect() }
+            });
+            fireEffect();
+        }
+
+        // 3. 불꽃놀이 효과
+        function fireEffect() {
+            confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 }, colors: ['#d4af37', '#ffffff', '#ff4d4d'] });
+        }
+
+        // 4. 룰렛 로직 (아내분 취향 반영: 해산물 등)
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d");
+        const gifts = ["육아 퇴근권", "최고급 해산물 외식", "현금 50만원", "자유 여행권", "명품 코스메틱"];
+        const colors = ["#ffffff", "#d4af37", "#ffffff", "#d4af37", "#ffffff"];
+
+        function drawRoulette() {
+            const arc = (2 * Math.PI) / gifts.length;
+            for (let i = 0; i < gifts.length; i++) {
+                ctx.beginPath(); ctx.fillStyle = colors[i]; ctx.moveTo(150, 150);
+                ctx.arc(150, 150, 150, arc * i, arc * (i + 1)); ctx.fill();
+                ctx.save(); ctx.fillStyle = "#333"; ctx.translate(150, 150);
+                ctx.rotate(arc * i + arc / 2); ctx.textAlign = "right"; ctx.font = "bold 14px Noto Sans KR";
+                ctx.fillText(gifts[i], 140, 10); ctx.restore();
+            }
+        }
+        drawRoulette();
+
+        document.getElementById('spin-btn').onclick = function() {
+            this.disabled = true;
+            let rotate = 0;
+            const targetRotate = 1800 + Math.random() * 1000;
+            const start = performance.now();
+            
+            function animate(time) {
+                let progress = Math.min((time - start) / 4000, 1);
+                let easing = 1 - Math.pow(1 - progress, 3);
+                canvas.style.transform = `rotate(${targetRotate * easing}deg)`;
+                if (progress < 1) requestAnimationFrame(animate);
+                else {
+                    confetti({ particleCount: 150, spread: 100, origin: { y: 0.5 } });
+                    const winner = gifts[Math.floor((360 - (targetRotate * easing % 360)) / (360 / gifts.length)) % gifts.length];
+                    document.getElementById('result-text').innerText = "당첨: " + winner + "! 축하해!";
+                }
+            }
+            requestAnimationFrame(animate);
+        };
+    </script>
+</body>
+</html>
